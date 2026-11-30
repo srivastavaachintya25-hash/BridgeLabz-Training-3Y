@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q2 - Employee Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f1f5f9;
+        }
+
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .employee {
+            padding: 15px;
+            margin: 10px 0;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .active {
+            color: green;
+        }
+
+        .inactive {
+            color: red;
+        }
+
+        #error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Employee Status Dashboard</h1>
+
+    <p id="error"></p>
+
+    <div id="employees">Loading employees...</div>
+
+</div>
+
+<script>
+
+    // Fetch employees using XMLHttpRequest
+    function loadEmployees() {
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.open("GET", "http://localhost:3002/employees", true);
+
+        xhr.onload = function() {
+
+            if (xhr.status === 200) {
+
+                var employees = JSON.parse(xhr.responseText);
+
+                var output = "";
+
+                employees.forEach(function(emp) {
+
+                    output += `
+                        <div class="employee">
+                            <div>
+                                <h3>${emp.name}</h3>
+                                <p class="${emp.status}">
+                                    Status: ${emp.status}
+                                </p>
+                            </div>
+
+                            <button onclick="toggleStatus(${emp.id}, '${emp.status}')">
+                                Toggle
+                            </button>
+                        </div>
+                    `;
+
+                });
+
+                document.getElementById("employees").innerHTML = output;
+
+            } else {
+                document.getElementById("error").innerText =
+                    "Unable to load employees!";
+            }
+
+        };
+
+        xhr.onerror = function() {
+            document.getElementById("error").innerText =
+                "Network error!";
+        };
+
+        xhr.send();
+    }
+
+
+    // Change employee status using PATCH
+    function toggleStatus(id, oldStatus) {
+
+        var newStatus =
+            oldStatus === "active" ? "inactive" : "active";
+
+        // Optimistically update the UI
+        loadTemporaryStatus(id, newStatus);
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.open(
+            "PATCH",
+            "http://localhost:3002/employees/" + id,
+            true
+        );
+
+        xhr.setRequestHeader("Content-Type", "application/json");
+
+        xhr.onload = function() {
+
+            if (xhr.status >= 200 && xhr.status < 300) {
+                loadEmployees();
+                document.getElementById("error").innerText = "";
+            } else {
+                // Revert UI if request fails
+                loadEmployees();
+
+                document.getElementById("error").innerText =
+                    "Failed to update status!";
+            }
+
+        };
+
+        xhr.onerror = function() {
+            loadEmployees();
+
+            document.getElementById("error").innerText =
+                "Network error. Status reverted.";
+        };
+
+        xhr.send(JSON.stringify({
+            status: newStatus
+        }));
+
+    }
+
+
+    // Immediately show new status
+    function loadTemporaryStatus(id, status) {
+
+        var employeeDivs =
+            document.querySelectorAll(".employee");
+
+        employeeDivs.forEach(function(div) {
+
+            var button = div.querySelector("button");
+
+            if (button && button.getAttribute("onclick").includes("toggleStatus(" + id + ",")) {
+
+                var statusText = div.querySelector("p");
+
+                statusText.innerText = "Status: " + status;
+                statusText.className = status;
+
+                button.setAttribute(
+                    "onclick",
+                    "toggleStatus(" + id + ", '" + status + "')"
+                );
+
+            }
+
+        });
+
+    }
+
+    // Load employees when page opens
+    loadEmployees();
+
+</script>
+
+</body>
+</html>

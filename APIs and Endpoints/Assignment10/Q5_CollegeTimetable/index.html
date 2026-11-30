@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q5 - College Timetable</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            background: white;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        select {
+            padding: 10px;
+            width: 200px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid gray;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #e0f2fe;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>College Timetable</h1>
+
+    <label>Select Day:</label>
+
+    <select id="day">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+    </select>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+    // Fetch timetable according to selected day
+    function loadTimetable() {
+
+        var day = document.getElementById("day").value;
+
+        fetch("http://localhost:3005/timetable?day=" + day)
+
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("Unable to fetch timetable");
+            }
+
+            return response.json();
+        })
+
+        .then(function(data) {
+
+            var output = "";
+
+            if (data.length === 0) {
+                document.getElementById("result").innerHTML =
+                    "<h3>No classes today.</h3>";
+                return;
+            }
+
+            // Create table dynamically
+            output = `
+                <table>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Faculty</th>
+                        <th>Time</th>
+                    </tr>
+            `;
+
+            data.forEach(function(item) {
+
+                output += `
+                    <tr>
+                        <td>${item.subject}</td>
+                        <td>${item.faculty}</td>
+                        <td>${item.time}</td>
+                    </tr>
+                `;
+
+            });
+
+            output += "</table>";
+
+            document.getElementById("result").innerHTML = output;
+
+        })
+
+        .catch(function(error) {
+            document.getElementById("result").innerHTML =
+                "<p>Error loading timetable!</p>";
+        });
+
+    }
+
+    // Load timetable when day changes
+    document.getElementById("day").addEventListener(
+        "change",
+        loadTimetable
+    );
+
+    // Initial loading
+    loadTimetable();
+
+</script>
+</body>
+</html>

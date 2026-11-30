@@ -1,0 +1,10 @@
+
+{
+  "employees": [
+    { "id": 1, "name": "Rahul", "status": "active" },
+    { "id": 2, "name": "Priya", "status": "inactive" },
+    { "id": 3, "name": "Aman", "status": "active" },
+    { "id": 4, "name": "Ankit", "status": "inactive" },
+    { "id": 5, "name": "Riya", "status": "active" }
+  ]
+}

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q1 - Live Product Search</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f1f5f9;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+        }
+
+        .product {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 10px;
+            border-bottom: 1px solid gray;
+        }
+
+        img {
+            width: 100px;
+            height: 80px;
+        }
+
+        #loading {
+            color: blue;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Live Product Search</h1>
+
+    <input type="text" id="search"
+           placeholder="Search products...">
+
+    <p id="loading">Loading...</p>
+
+    <div id="results"></div>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // Search products whenever user types
+    $("#search").keyup(function() {
+
+        var value = $(this).val();
+
+        $("#loading").show();
+        $("#results").empty();
+
+        // GET request using jQuery AJAX
+        $.ajax({
+            url: "http://localhost:3001/products",
+            method: "GET",
+            data: { q: value },
+
+            success: function(data) {
+
+                $("#loading").hide();
+
+                if (data.length === 0) {
+                    $("#results").html("<h3>No products found</h3>");
+                    return;
+                }
+
+                // Display product details
+                $.each(data, function(index, product) {
+
+                    $("#results").append(`
+                        <div class="product">
+                            <img src="${product.image}">
+                            <div>
+                                <h3>${product.name}</h3>
+                                <p>Price: ₹${product.price}</p>
+                            </div>
+                        </div>
+                    `);
+
+                });
+
+            },
+
+            error: function() {
+                $("#loading").hide();
+                $("#results").html("Error loading products!");
+            }
+        });
+
+    });
+
+});
+</script>
+
+</body>
+</html>

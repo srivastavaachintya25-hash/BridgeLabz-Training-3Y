@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q4 - Multi API Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .dashboard {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 150px;
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .number {
+            font-size: 30px;
+            color: blue;
+        }
+
+        #warning {
+            color: red;
+        }
+
+        .skeleton {
+            background: #ddd;
+            height: 100px;
+            border-radius: 10px;
+            margin: 10px;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Multi-API Dashboard</h1>
+
+    <p id="warning"></p>
+
+    <div class="dashboard" id="dashboard">
+
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Fetch all three APIs simultaneously
+    // Each request catches its own error so other APIs can still load.
+    async function loadDashboard() {
+
+        document.getElementById("dashboard").innerHTML = `
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+        `;
+
+        document.getElementById("warning").innerText = "";
+
+        try {
+
+            var results = await Promise.all([
+
+                fetch("http://localhost:3004/users")
+                    .then(function(response) {
+                        if (!response.ok) throw new Error("Users failed");
+                        return response.json();
+                    })
+                    .catch(function() { return null; }),
+
+                fetch("http://localhost:3004/orders")
+                    .then(function(response) {
+                        if (!response.ok) throw new Error("Orders failed");
+                        return response.json();
+                    })
+                    .catch(function() { return null; }),
+
+                fetch("http://localhost:3004/products")
+                    .then(function(response) {
+                        if (!response.ok) throw new Error("Products failed");
+                        return response.json();
+                    })
+                    .catch(function() { return null; })
+
+            ]);
+
+            var users = results[0];
+            var orders = results[1];
+            var products = results[2];
+
+            // Check if any API failed
+            if (!users || !orders || !products) {
+                document.getElementById("warning").innerText =
+                    "Some data could not be loaded.";
+            }
+
+            // Display dashboard
+            document.getElementById("dashboard").innerHTML = `
+
+                <div class="card">
+                    <h2>Total Users</h2>
+                    <p class="number">
+                        ${users ? users.length : "N/A"}
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>Total Orders</h2>
+                    <p class="number">
+                        ${orders ? orders.length : "N/A"}
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>Total Products</h2>
+                    <p class="number">
+                        ${products ? products.length : "N/A"}
+                    </p>
+                </div>
+
+            `;
+
+        } catch (error) {
+
+            document.getElementById("warning").innerText =
+                "Some data could not be loaded.";
+
+            document.getElementById("dashboard").innerHTML =
+                "Dashboard unavailable.";
+
+        }
+
+    }
+
+    loadDashboard();
+
+</script>
+
+</body>
+</html>

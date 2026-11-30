@@ -1,0 +1,10 @@
+
+{
+  "tasks": [
+    { "id": 1, "title": "Complete HTML Assignment", "priority": "Low", "completed": false },
+    { "id": 2, "title": "Learn JavaScript", "priority": "Medium", "completed": false },
+    { "id": 3, "title": "Practice React", "priority": "High", "completed": true },
+    { "id": 4, "title": "Complete CSS Project", "priority": "High", "completed": false },
+    { "id": 5, "title": "Study jQuery", "priority": "Low", "completed": true }
+  ]
+}

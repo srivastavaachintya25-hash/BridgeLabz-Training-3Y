@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q6 - User Registration</title>
+
+    <!-- Axios CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 25px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid gray;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>User Registration</h1>
+
+    <form id="form">
+
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter name" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter email" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+    // JSON Server URL
+    var API = "http://localhost:3006/users";
+
+    // Handle form submission
+    document.getElementById("form").addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+
+            var message = document.getElementById("message");
+
+            if (name === "" || email === "") {
+                message.innerText = "Please fill all fields!";
+                message.className = "error";
+                return;
+            }
+
+            try {
+
+                // 1. GET request to check duplicate email
+                var response = await axios.get(API, {
+                    params: {
+                        email: email
+                    }
+                });
+
+                // 2. Check whether email already exists
+                if (response.data.length > 0) {
+
+                    message.innerText = "Email already registered.";
+                    message.className = "error";
+
+                    return;
+                }
+
+                // 3. If email does not exist, send POST request
+                var newUser = {
+                    name: name,
+                    email: email
+                };
+
+                await axios.post(API, newUser);
+
+                // 4. Display success message
+                message.innerText = "Registration Successful!";
+                message.className = "success";
+
+                // Clear form
+                document.getElementById("form").reset();
+
+            }
+
+            catch(error) {
+
+                message.innerText =
+                    "Something went wrong. Please try again.";
+
+                message.className = "error";
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

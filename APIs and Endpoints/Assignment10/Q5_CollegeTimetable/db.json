@@ -1,0 +1,47 @@
+
+{
+  "timetable": [
+    {
+      "id": 1,
+      "day": "Monday",
+      "subject": "JavaScript",
+      "faculty": "Mr. Sharma",
+      "time": "9:00 AM - 10:00 AM"
+    },
+    {
+      "id": 2,
+      "day": "Monday",
+      "subject": "Data Structures",
+      "faculty": "Mr. Verma",
+      "time": "10:00 AM - 11:00 AM"
+    },
+    {
+      "id": 3,
+      "day": "Tuesday",
+      "subject": "Python",
+      "faculty": "Ms. Priya",
+      "time": "9:00 AM - 10:00 AM"
+    },
+    {
+      "id": 4,
+      "day": "Wednesday",
+      "subject": "Database Management",
+      "faculty": "Mr. Kumar",
+      "time": "11:00 AM - 12:00 PM"
+    },
+    {
+      "id": 5,
+      "day": "Thursday",
+      "subject": "Machine Learning",
+      "faculty": "Ms. Anjali",
+      "time": "10:00 AM - 11:00 AM"
+    },
+    {
+      "id": 6,
+      "day": "Friday",
+      "subject": "Computer Networks",
+      "faculty": "Mr. Singh",
+      "time": "12:00 PM - 1:00 PM"
+    }
+  ]
+}

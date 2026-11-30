@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q3 - Task Manager</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        .task {
+            padding: 15px;
+            margin: 10px 0;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        select {
+            padding: 10px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            background: #dcfce7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Task Manager</h1>
+
+    <label>Filter Tasks:</label>
+
+    <select id="filter">
+        <option value="all">All Tasks</option>
+        <option value="priority=Low">Low Priority</option>
+        <option value="priority=Medium">Medium Priority</option>
+        <option value="priority=High">High Priority</option>
+        <option value="completed=true">Completed</option>
+    </select>
+
+    <div id="tasks">Loading tasks...</div>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // GET tasks with query parameters
+    function loadTasks() {
+
+        var filter = $("#filter").val();
+
+        var params = {};
+
+        if (filter !== "all") {
+
+            var parts = filter.split("=");
+
+            params[parts[0]] = parts[1];
+
+            if (parts[0] === "completed") {
+                params.completed = true;
+            }
+
+        }
+
+        $.ajax({
+            url: "http://localhost:3003/tasks",
+            method: "GET",
+            data: params,
+
+            success: function(data) {
+
+                $("#tasks").empty();
+
+                if (data.length === 0) {
+                    $("#tasks").html("<h3>No tasks found!</h3>");
+                    return;
+                }
+
+                // Display tasks
+                $.each(data, function(index, task) {
+
+                    var completedClass =
+                        task.completed ? "completed" : "";
+
+                    $("#tasks").append(`
+                        <div class="task ${completedClass}">
+                            <div>
+                                <h3>${task.title}</h3>
+                                <p>Priority: ${task.priority}</p>
+                                <p>Status: ${task.completed ? "Completed" : "Pending"}</p>
+                            </div>
+
+                            <input type="checkbox"
+                                ${task.completed ? "checked" : ""}
+                                onchange="toggleTask(${task.id}, this.checked)">
+                        </div>
+                    `);
+
+                });
+
+            },
+
+            error: function() {
+                $("#tasks").html("Error loading tasks!");
+            }
+        });
+
+    }
+
+    // Reload list when filter changes
+    $("#filter").change(function() {
+        loadTasks();
+    });
+
+    // PATCH request to toggle completed status
+    window.toggleTask = function(id, completed) {
+
+        $.ajax({
+            url: "http://localhost:3003/tasks/" + id,
+            method: "PATCH",
+            contentType: "application/json",
+
+            data: JSON.stringify({
+                completed: completed
+            }),
+
+            success: function() {
+                loadTasks();
+            },
+
+            error: function() {
+                alert("Unable to update task!");
+                loadTasks();
+            }
+        });
+
+    };
+
+    // Initial loading
+    loadTasks();
+
+});
+</script>
+
+</body>
+</html>
