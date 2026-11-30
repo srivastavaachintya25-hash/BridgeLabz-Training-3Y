@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q10 - Registration Form</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .invalid {
+            border: 2px solid red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registration Form</h1>
+
+    <form id="form" novalidate>
+
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter name">
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter email">
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Minimum 8 characters">
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // Store registered emails for uniqueness checking
+    var registeredEmails = [];
+
+    $("#form").submit(function(event) {
+
+        event.preventDefault();
+
+        var name = $("#name").val().trim();
+        var email = $("#email").val().trim();
+        var password = $("#password").val();
+
+        var valid = true;
+
+        // Reset previous errors
+        $("input").removeClass("invalid");
+        $("#message").text("");
+
+        // 1. Check name is not empty
+        if (name === "") {
+            $("#name").css("border", "2px solid red");
+            valid = false;
+        }
+
+        // 2. Check email format
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            $("#email").css("border", "2px solid red");
+            valid = false;
+        }
+
+        // Check email uniqueness
+        else if (registeredEmails.includes(email.toLowerCase())) {
+            $("#email").css("border", "2px solid red");
+            $("#message").text("Email already registered!")
+                .attr("class", "error");
+            valid = false;
+        }
+
+        // 3. Password must contain at least 8 characters
+        if (password.length < 8) {
+            $("#password").css("border", "2px solid red");
+            valid = false;
+        }
+
+        // 4. Show success if all fields are valid
+        if (valid) {
+
+            registeredEmails.push(email.toLowerCase());
+
+            $("#message").text("Registration Successful!")
+                .attr("class", "success");
+
+            $("#form")[0].reset();
+
+        } else if ($("#message").text() === "") {
+
+            $("#message").text("Please correct the highlighted fields.")
+                .attr("class", "error");
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

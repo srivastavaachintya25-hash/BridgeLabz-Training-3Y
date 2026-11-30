@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q7 - Search Courses</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .course { padding: 12px; margin: 8px; background: #e0f2fe; }
+        input, button { padding: 10px; }
+        .match { background: yellow; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>Search Courses</h1>
+
+<input type="text" id="search" placeholder="Search courses">
+<button id="clear">Clear Search</button>
+
+<h3 id="count"></h3>
+
+<div id="courses">
+    <div class="course">HTML and CSS</div>
+    <div class="course">JavaScript Programming</div>
+    <div class="course">Python Programming</div>
+    <div class="course">Machine Learning</div>
+    <div class="course">Data Structures and Algorithms</div>
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // Search courses using keyup()
+    $("#search").keyup(function() {
+
+        var value = $(this).val().toLowerCase();
+        var matched = 0;
+
+        $(".course").each(function() {
+
+            var original = $(this).attr("data-original");
+
+            // Save original text before highlighting
+            if (original === undefined) {
+                original = $(this).text();
+                $(this).attr("data-original", original);
+            }
+
+            $(this).text(original);
+
+            if (original.toLowerCase().includes(value)) {
+
+                $(this).show();
+                matched++;
+
+                // Highlight matching text
+                if (value !== "") {
+                    var index = original.toLowerCase().indexOf(value);
+                    var before = original.substring(0, index);
+                    var match = original.substring(index, index + value.length);
+                    var after = original.substring(index + value.length);
+
+                    $(this).empty();
+
+                    $("<span>").text(before).appendTo(this);
+                    $("<span>").text(match).addClass("match").appendTo(this);
+                    $("<span>").text(after).appendTo(this);
+                }
+
+            } else {
+                // Hide unmatched courses
+                $(this).hide();
+            }
+
+        });
+
+        // Show matched course count
+        $("#count").text("Matched Courses: " + matched);
+    });
+
+    // Clear search and show all courses
+    $("#clear").click(function() {
+        $("#search").val("");
+        $(".course").each(function() {
+            $(this).text($(this).attr("data-original"));
+            $(this).show();
+        });
+
+        $("#count").text("Matched Courses: 5");
+    });
+
+    $("#count").text("Matched Courses: 5");
+
+});
+</script>
+</body>
+</html>

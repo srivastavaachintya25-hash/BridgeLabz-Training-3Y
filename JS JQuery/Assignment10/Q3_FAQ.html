@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q3 - Interactive FAQ</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .faq { border: 1px solid gray; padding: 15px; margin: 10px; }
+        .question { cursor: pointer; }
+        .answer { display: none; padding: 10px; background: #e0f2fe; }
+        input { padding: 8px; }
+    </style>
+</head>
+<body>
+
+<h1>Interactive FAQ</h1>
+
+<div class="faq">
+    <h3 class="question">What is HTML?</h3>
+    <div class="answer">HTML stands for HyperText Markup Language.
+        <input type="text" placeholder="Your answer">
+    </div>
+</div>
+
+<div class="faq">
+    <h3 class="question">What is CSS?</h3>
+    <div class="answer">CSS is used to style web pages.
+        <input type="text" placeholder="Your answer">
+    </div>
+</div>
+
+<div class="faq">
+    <h3 class="question">What is JavaScript?</h3>
+    <div class="answer">JavaScript adds interactivity.
+        <input type="text" placeholder="Your answer">
+    </div>
+</div>
+
+<div class="faq">
+    <h3 class="question">What is jQuery?</h3>
+    <div class="answer">jQuery is a JavaScript library.
+        <input type="text" placeholder="Your answer">
+    </div>
+</div>
+
+<div class="faq">
+    <h3 class="question">What is DOM?</h3>
+    <div class="answer">DOM stands for Document Object Model.
+        <input type="text" placeholder="Your answer">
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // 1. Click question to show/hide answer
+    $(".question").click(function() {
+        $(this).next(".answer").toggle();
+    });
+
+    // 2. Change color on hover
+    $(".question").hover(
+        function() {
+            $(this).css("color", "blue");
+        },
+        function() {
+            $(this).css("color", "black");
+        }
+    );
+
+    // 3. Double click to hide all answers
+    $(".question").dblclick(function() {
+        $(".answer").hide();
+    });
+
+    // 4. Focus on input highlights parent question
+    $(".answer input").focus(function() {
+        $(this).closest(".faq").find(".question")
+            .css("background", "yellow");
+    });
+
+    // 5. Blur resets background
+    $(".answer input").blur(function() {
+        $(this).closest(".faq").find(".question")
+            .css("background", "white");
+    });
+
+});
+</script>
+</body>
+</html>

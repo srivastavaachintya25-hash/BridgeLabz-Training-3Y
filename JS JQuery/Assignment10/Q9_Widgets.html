@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q9 - Multi JQuery Widgets</title>
+
+    <!-- First jQuery version -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        var jq1 = jQuery.noConflict();
+    </script>
+
+    <!-- Second jQuery version -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+
+    <script>
+        var jq2 = jQuery.noConflict();
+    </script>
+
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .widget {
+            padding: 15px;
+            margin: 10px;
+            background: #e0f2fe;
+            border: 1px solid gray;
+        }
+        .active {
+            background: yellow;
+            border: 2px solid blue;
+        }
+        button { padding: 10px; margin: 5px; }
+        #modal {
+            display: none;
+            padding: 20px;
+            background: lightgreen;
+            margin: 10px;
+        }
+        .tooltip { cursor: pointer; }
+    </style>
+</head>
+
+<body>
+
+<h1>Multi-jQuery Widgets</h1>
+
+<div class="widget">Widget 1 - Carousel</div>
+<div class="widget">Widget 2 - Notifications</div>
+<div class="widget">Widget 3 - Dashboard</div>
+<div class="widget">Widget 4 - Profile</div>
+<div class="widget">Widget 5 - Settings</div>
+
+<h3 id="carousel">Carousel Item 1</h3>
+
+<button id="next">Next Carousel</button>
+<button id="open">Open Notification</button>
+<button id="close">Close Notification</button>
+
+<div id="modal">
+    <h3>Notification</h3>
+    <p>This is a notification popup.</p>
+</div>
+
+<p class="tooltip" title="Welcome to the dashboard!">
+    Hover here to see tooltip.
+</p>
+
+<script>
+
+    // Version 1: Carousel rotation
+    var current = 1;
+
+    jq1("#next").click(function() {
+        current++;
+
+        if (current > 5) {
+            current = 1;
+        }
+
+        jq1("#carousel").text("Carousel Item " + current);
+    });
+
+    // Version 1: Highlight active widget
+    jq1(".widget").click(function() {
+        jq1(".widget").removeClass("active");
+        jq1(this).addClass("active");
+    });
+
+
+    // Version 2: Open modal notification
+    jq2("#open").click(function() {
+        jq2("#modal").fadeIn();
+    });
+
+    // Version 2: Close modal notification
+    jq2("#close").click(function() {
+        jq2("#modal").fadeOut();
+    });
+
+    // Version 2: Tooltip on hover
+    jq2(".tooltip").hover(
+        function() {
+            var message = jq2(this).attr("title");
+            jq2(this).after(
+                jq2("<span>").addClass("tip").text(message)
+            );
+        },
+        function() {
+            jq2(".tip").remove();
+        }
+    );
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q1 - Welcome Page</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 30px; }
+        .box { background: #e0f2fe; padding: 20px; margin: 15px; }
+        button { padding: 10px 15px; background: blue; color: white; border: 0; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h1>Welcome Page</h1>
+
+<div class="box">
+    <h2 id="greeting">Welcome!</h2>
+    <p id="message">We are happy to have you here.</p>
+</div>
+
+<button id="change">Change Greeting</button>
+<button id="toggle">Toggle Message</button>
+
+<script>
+$(document).ready(function() {
+
+    // 1. Greeting according to time
+    var hour = new Date().getHours();
+
+    if (hour < 12) {
+        $("#greeting").text("Good Morning!");
+    } else if (hour < 17) {
+        $("#greeting").text("Good Afternoon!");
+    } else {
+        $("#greeting").text("Good Evening!");
+    }
+
+    // 2. Change greeting
+    $("#change").click(function() {
+        $("#greeting").text("Believe in yourself. Never give up!");
+    });
+
+    // 3. Toggle welcome message
+    $("#toggle").click(function() {
+        $("#message").toggle();
+    });
+
+    // 4. Alert when greeting is clicked
+    $("#greeting").click(function() {
+        alert("Welcome to our website!");
+    });
+
+});
+</script>
+</body>
+</html>

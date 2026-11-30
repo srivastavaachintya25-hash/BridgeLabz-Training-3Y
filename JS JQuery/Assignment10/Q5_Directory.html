@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q5 - Team Directory</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .department { border: 1px solid gray; padding: 15px; margin: 15px; }
+        .manager { font-weight: bold; cursor: pointer; }
+        .employee { padding: 10px; margin: 5px; background: #eee; }
+        .report { margin-left: 25px; }
+        .contact { display: none; color: blue; }
+        .highlight { background: yellow; }
+        button { padding: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+<h1>Team Members Directory</h1>
+
+<div class="department">
+    <h3 class="dept">Development Department</h3>
+
+    <div class="employee manager">Manager: Rahul</div>
+
+    <div class="report">
+        <div class="employee">
+            Aman
+            <span class="contact"> - aman@gmail.com</span>
+        </div>
+        <div class="employee">
+            Priya
+            <span class="contact"> - priya@gmail.com</span>
+        </div>
+        <div class="employee">
+            Karan
+            <span class="contact"> - karan@gmail.com</span>
+        </div>
+    </div>
+</div>
+
+<div class="department">
+    <h3 class="dept">Marketing Department</h3>
+
+    <div class="employee manager">Manager: Ankit</div>
+
+    <div class="report">
+        <div class="employee">
+            Riya
+            <span class="contact"> - riya@gmail.com</span>
+        </div>
+        <div class="employee">
+            Mohit
+            <span class="contact"> - mohit@gmail.com</span>
+        </div>
+    </div>
+</div>
+
+<button id="random">Random Employee</button>
+<button id="collapse">Collapse / Expand Team</button>
+
+<script>
+$(document).ready(function() {
+
+    // 1. Click manager to highlight direct reports
+    $(".manager").click(function() {
+        $(this).next(".report")
+            .children(".employee")
+            .toggleClass("highlight");
+    });
+
+    // 2. Hover employee to show contact using next()
+    $(".employee:not(.manager)").hover(
+        function() {
+            $(this).children(".contact").show();
+        },
+        function() {
+            $(this).children(".contact").hide();
+        }
+    );
+
+    // 3. Change department members' background using children()
+    $(".dept").click(function() {
+        $(this).parent(".department")
+            .children(".report")
+            .children(".employee")
+            .css("background", "lightblue");
+    });
+
+    // 4. Select random employee and highlight siblings
+    $("#random").click(function() {
+        var employees = $(".report .employee");
+        var index = Math.floor(Math.random() * employees.length);
+        var selected = employees.eq(index);
+
+        selected.addClass("highlight");
+        selected.siblings(".employee").addClass("highlight");
+    });
+
+    // 5. Collapse/expand using parent() and find()
+    $("#collapse").click(function() {
+        $(".department").each(function() {
+            var parent = $(this).parent();
+            parent.find(".report").toggle();
+        });
+    });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q4 - Special Offers</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .banner {
+            background: lightblue;
+            padding: 25px;
+            margin: 10px;
+            text-align: center;
+        }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h1>Special Offers</h1>
+
+<div id="banners">
+    <div class="banner">Offer 1: 20% Discount</div>
+    <div class="banner">Offer 2: Buy One Get One Free</div>
+    <div class="banner">Offer 3: Free Delivery</div>
+    <div class="banner">Offer 4: Student Discount</div>
+    <div class="banner">Offer 5: Mega Sale</div>
+</div>
+
+<button id="hide">Hide First</button>
+<button id="show">Show All</button>
+<button id="up">Slide Up</button>
+<button id="down">Slide Down</button>
+<button id="fadeout">Fade Out</button>
+<button id="fadein">Fade In</button>
+
+<script>
+$(document).ready(function() {
+
+    var banners = $(".banner");
+    var current = 0;
+
+    // 1. Hide first banner
+    $("#hide").click(function() {
+        banners.eq(0).hide();
+    });
+
+    // 2. Show all banners
+    $("#show").click(function() {
+        banners.show();
+    });
+
+    // 3. Slide Up
+    $("#up").click(function() {
+        banners.slideUp();
+    });
+
+    // 4. Slide Down
+    $("#down").click(function() {
+        banners.slideDown();
+    });
+
+    // 5. Fade Out
+    $("#fadeout").click(function() {
+        banners.fadeOut(1000);
+    });
+
+    // Fade In
+    $("#fadein").click(function() {
+        banners.fadeIn(1000);
+    });
+
+    // Automatic rotation every 5 seconds
+    banners.hide();
+    banners.eq(0).show();
+
+    setInterval(function() {
+        banners.eq(current).fadeOut(500);
+        current = (current + 1) % banners.length;
+        banners.eq(current).fadeIn(500);
+    }, 5000);
+
+});
+</script>
+</body>
+</html>

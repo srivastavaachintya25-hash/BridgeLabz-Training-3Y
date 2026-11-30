@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q6 - Subscription Panel</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .topic { padding: 12px; margin: 8px; background: #e0f2fe; cursor: pointer; }
+        input, button { padding: 10px; margin: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<h1>Event Subscription Panel</h1>
+
+<button id="subscribe">Subscribe</button>
+<button id="unsubscribe">Unsubscribe</button>
+
+<br>
+
+<input type="text" id="newTopic" placeholder="Enter topic">
+<button id="add">Add Topic</button>
+
+<h3>Subscription Topics</h3>
+
+<div id="topics">
+    <div class="topic">JavaScript</div>
+    <div class="topic">Python</div>
+    <div class="topic">Web Development</div>
+    <div class="topic">Machine Learning</div>
+    <div class="topic">Data Science</div>
+</div>
+
+<p id="message"></p>
+
+<script>
+$(document).ready(function() {
+
+    var subscribed = false;
+
+    // Function to attach click event to topic
+    function attachEvent(element) {
+        $(element).on("click", function() {
+            if (subscribed) {
+                $("#message")
+                    .text("Notification enabled for " + $(this).text())
+                    .attr("class", "success");
+            } else {
+                $("#message")
+                    .text("Please subscribe first!")
+                    .attr("class", "error");
+            }
+        });
+    }
+
+    // Attach event to existing topics
+    $(".topic").each(function() {
+        attachEvent(this);
+    });
+
+    // 1. Subscribe
+    $("#subscribe").click(function() {
+        subscribed = true;
+        $("#message").text("Successfully subscribed!")
+            .attr("class", "success");
+    });
+
+    // 2. Unsubscribe
+    $("#unsubscribe").click(function() {
+        subscribed = false;
+        $("#message").text("You are unsubscribed!")
+            .attr("class", "error");
+    });
+
+    // 3. Add new topic dynamically and attach event
+    $("#add").click(function() {
+        var topic = $("#newTopic").val().trim();
+
+        if (topic === "") {
+            alert("Enter a topic!");
+            return;
+        }
+
+        var newElement = $("<div>").addClass("topic").text(topic);
+
+        $("#topics").append(newElement);
+        attachEvent(newElement);
+
+        $("#newTopic").val("");
+    });
+
+    // 4. Double-click to remove topic and detach its event
+    $("#topics").on("dblclick", ".topic", function() {
+        $(this).off("click");
+        $(this).remove();
+
+        $("#message").text("Topic removed successfully!")
+            .attr("class", "success");
+    });
+
+});
+</script>
+</body>
+</html>

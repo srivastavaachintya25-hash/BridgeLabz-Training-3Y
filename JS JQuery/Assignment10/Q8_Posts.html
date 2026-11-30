@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q8 - Dynamic Blog Posts</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .post { padding: 15px; margin: 10px; background: #e0f2fe; }
+        .featured { background: #bfdbfe; border: 2px solid blue; }
+        .tag { color: white; background: green; padding: 5px; }
+        button { padding: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+<h1>Dynamic Blog Posts</h1>
+
+<button id="add">Add New Post</button>
+<button id="prepend">Prepend Featured Post</button>
+<button id="remove">Remove Last Post</button>
+<button id="tag">Add Tag</button>
+<button id="highlight">Highlight JavaScript Posts</button>
+
+<div id="posts">
+    <div class="post">Post 1: Introduction to HTML</div>
+    <div class="post">Post 2: Learning JavaScript</div>
+    <div class="post">Post 3: CSS Styling Techniques</div>
+    <div class="post">Post 4: Python Programming</div>
+    <div class="post">Post 5: JavaScript Basics</div>
+</div>
+
+<script>
+$(document).ready(function() {
+
+    var number = 5;
+
+    // 1. Append a new post
+    $("#add").click(function() {
+        number++;
+        $("#posts").append(
+            '<div class="post">Post ' + number + ': New Blog Post</div>'
+        );
+    });
+
+    // 2. Prepend featured post
+    $("#prepend").click(function() {
+        $("#posts").prepend(
+            '<div class="post featured">Featured Post: Welcome to My Blog!</div>'
+        );
+    });
+
+    // 3. Remove last post
+    $("#remove").click(function() {
+        $("#posts").children(".post").last().remove();
+    });
+
+    // 4. Add tag using before() and after()
+    $("#tag").click(function() {
+
+        // Add tag before first post
+        $("#posts .post").first().before(
+            '<span class="tag">NEW TAG</span>'
+        );
+
+        // Add tag after first post
+        $("#posts .post").first().after(
+            '<span class="tag">BLOG</span>'
+        );
+    });
+
+    // 5. Highlight posts containing JavaScript
+    $("#highlight").click(function() {
+
+        $(".post").each(function() {
+
+            if ($(this).text().toLowerCase().includes("javascript")) {
+                $(this).css({
+                    "background": "yellow",
+                    "font-weight": "bold"
+                });
+            }
+
+        });
+
+    });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q2 - Product Highlight</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial; margin: 25px; }
+        .product { padding: 15px; margin: 10px; border: 1px solid gray; }
+        .highlight { background: yellow; }
+        .selected { color: red; font-weight: bold; }
+        .discount { background: lightgreen; }
+        .details { display: none; }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h1>Product Highlight</h1>
+
+<div class="product" data-stock="yes" data-discount="no">
+    <h3>Laptop - ₹50,000</h3>
+    <p class="details">16GB RAM, 512GB SSD</p>
+    <button class="favorite">♡ Favorite</button>
+</div>
+
+<div class="product" data-stock="yes" data-discount="yes">
+    <h3>Mobile - ₹20,000</h3>
+    <p class="details">8GB RAM, 128GB Storage</p>
+    <button class="favorite">♡ Favorite</button>
+</div>
+
+<div class="product" data-stock="no" data-discount="no">
+    <h3>Headphones - ₹2,000</h3>
+    <p class="details">Wireless Bluetooth</p>
+    <button class="favorite">♡ Favorite</button>
+</div>
+
+<div class="product" data-stock="yes" data-discount="yes">
+    <h3>Smart Watch - ₹3,000</h3>
+    <p class="details">Fitness Tracking</p>
+    <button class="favorite">♡ Favorite</button>
+</div>
+
+<div class="product" data-stock="yes" data-discount="no">
+    <h3>Keyboard - ₹1,500</h3>
+    <p class="details">Mechanical Keyboard</p>
+    <button class="favorite">♡ Favorite</button>
+</div>
+
+<script>
+$(document).ready(function() {
+
+    // 1. Highlight product on click
+    $(".product").click(function() {
+        $(this).toggleClass("highlight");
+    });
+
+    // 2. Show details on hover
+    $(".product").hover(
+        function() {
+            $(this).find(".details").show();
+        },
+        function() {
+            $(this).find(".details").hide();
+        }
+    );
+
+    // 3. Favorite button
+    $(".favorite").click(function(event) {
+        event.stopPropagation();
+        $(this).toggleClass("selected");
+
+        if ($(this).hasClass("selected")) {
+            $(this).text("♥ Favorite");
+        } else {
+            $(this).text("♡ Favorite");
+        }
+    });
+
+    // 4. Attribute selector for discount
+    $('.product[data-discount="yes"]').addClass("discount");
+
+    // 5. Alert for out-of-stock product
+    $('.product[data-stock="no"]').click(function() {
+        alert("Sorry! Product is out of stock.");
+    });
+
+});
+</script>
+</body>
+</html>
